@@ -116,7 +116,7 @@
     <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
   </dialog>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261209"></script>
 <script>
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
