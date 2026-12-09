@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Averroes · Belajar Claude</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9845a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%232a1d14'%3EA%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Perpustakaan video belajar Claude untuk tim Averroes: Claude 101, AI Fluency, dan Claude Code 101.">
+<meta name="description" content="Perpustakaan video belajar Claude dan AI agent untuk Averroes: Claude 101, AI Fluency, Claude Code 101, dan Kelas AI Agent.">
 <!-- Template: daisyUI 4 (MIT) on Tailwind; player: Vidstack (MIT) -->
 <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
@@ -56,19 +56,20 @@
     <section class="hero rounded-box bg-base-200 mt-4 overflow-hidden">
       <div class="hero-content flex-col md:flex-row gap-8 w-full justify-between py-8 md:py-10">
         <div class="max-w-xl">
-          <div class="badge badge-secondary badge-outline mb-3">39 video · 3 musim</div>
+          <div class="badge badge-secondary badge-outline mb-3" id="countBadge">45 video · 4 musim</div>
           <h1 class="serif text-3xl sm:text-5xl font-bold leading-tight">Belajar Claude,<br>satu pelajaran sehari.</h1>
-          <p class="mt-4 opacity-75">Video pendek berurutan dari Claude 101, AI Fluency, sampai Claude Code. Masing-masing kurang dari satu menit. Disusun mengikuti urutan Anthropic Academy, dengan kata-kata sendiri.</p>
+          <p class="mt-4 opacity-75">Video pendek berurutan dari Claude 101, AI Fluency, sampai Claude Code, mengikuti urutan Anthropic Academy dengan kata-kata sendiri. Baru: ringkasan enam pertemuan Kelas AI Agent Averroes. Masing-masing sekitar satu menit.</p>
           <div class="mt-6 flex flex-wrap gap-3">
             <button id="resume" class="btn btn-primary">Mulai belajar</button>
+            <button id="goNew" class="btn btn-secondary btn-outline">Kelas AI Agent</button>
             <a href="https://academy.claude.com" target="_blank" rel="noopener" class="btn btn-ghost">Kursus resmi ↗</a>
           </div>
         </div>
         <div class="stats stats-vertical sm:stats-horizontal bg-base-300 shadow self-stretch md:self-center">
-          <div class="stat"><div class="stat-title">Sudah ditonton</div><div class="stat-value text-secondary" id="doneCount">0</div><div class="stat-desc">dari 39 pelajaran</div></div>
+          <div class="stat"><div class="stat-title">Sudah ditonton</div><div class="stat-value text-secondary" id="doneCount">0</div><div class="stat-desc">dari <span id="total">45</span> pelajaran</div></div>
           <div class="stat"><div class="stat-title">Progres</div>
             <div class="stat-value text-primary" id="ring">0%</div>
-            <div class="stat-desc"><progress class="progress progress-primary w-28" id="bar" value="0" max="39"></progress></div></div>
+            <div class="stat-desc"><progress class="progress progress-primary w-28" id="bar" value="0" max="45"></progress></div></div>
         </div>
       </div>
     </section>
@@ -79,7 +80,7 @@
     <p id="empty" class="hidden mt-10 text-center opacity-60">Tidak ada pelajaran yang cocok.</p>
 
     <footer class="mt-16 text-xs opacity-50 leading-relaxed">
-      Ringkasan versi Kodok Studio untuk Averroes, bukan materi resmi Anthropic. Kursus lengkapnya gratis di Anthropic Academy.<br>
+      Ringkasan versi Kodok Studio untuk Averroes, bukan materi resmi Anthropic. Kursus lengkapnya gratis di Anthropic Academy. Musim 4 diringkas dari modul Kelas AI Agent Averroes.<br>
       Tampilan: daisyUI (MIT) · Pemutar: Vidstack (MIT).
     </footer>
   </main>
@@ -120,7 +121,8 @@
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 let done = new Set(store.get("avr-done", []));
-let season = store.get("avr-season", 0);
+const NEW = SEASONS.length - 1; // newest season: Kelas AI Agent
+let season = Math.min(store.get("avr-season", NEW), NEW);
 let cur = null;
 const $ = (id) => document.getElementById(id);
 const key = (s, e) => `${s}-${e}`;
@@ -128,14 +130,15 @@ const fmt = (d) => `${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(
 const all = SEASONS.flatMap((s, si) => s.eps.map((e, ei) => ({ ...e, si, ei })));
 
 function stats() {
-  $("doneCount").textContent = done.size;
+  $("doneCount").textContent = done.size; $("total").textContent = all.length; $("bar").max = all.length;
+  $("countBadge").textContent = `${all.length} video · ${SEASONS.length} musim`;
   const p = Math.round(done.size / all.length * 100);
   $("bar").value = done.size; $("ring").textContent = p + "%";
   const nxt = all.find((e) => !done.has(key(e.si, e.ei)));
   $("resume").textContent = done.size === 0 ? "Mulai belajar" : nxt ? `Lanjut: ${nxt.t}` : "Tonton ulang dari awal";
 }
 function tabs() {
-  $("tabs").innerHTML = SEASONS.map((s, i) => `<button role="tab" class="tab whitespace-nowrap ${i === season ? "tab-active" : ""}" data-i="${i}">Musim ${i + 1} · ${s.name}</button>`).join("");
+  $("tabs").innerHTML = SEASONS.map((s, i) => `<button role="tab" class="tab whitespace-nowrap ${i === season ? "tab-active" : ""}" data-i="${i}">Musim ${i + 1} · ${s.name}${i === NEW ? ` <span class="badge badge-secondary badge-sm ml-1">baru</span>` : ""}</button>`).join("");
   $("tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => { season = +b.dataset.i; store.set("avr-season", season); $("q").value = ""; render(); });
 }
 function render() {
@@ -185,6 +188,7 @@ $("player").addEventListener("ended", () => {
 });
 $("dlg").addEventListener("close", () => $("player").pause());
 $("q").oninput = render;
+$("goNew").onclick = () => { season = NEW; store.set("avr-season", season); $("q").value = ""; render(); $("tabs").scrollIntoView({ behavior: "smooth" }); };
 $("resume").onclick = () => { const nxt = all.find((e) => !done.has(key(e.si, e.ei))) || all[0]; season = nxt.si; render(); open(nxt.si, nxt.ei); };
 render();
 </script>
