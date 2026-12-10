@@ -299,42 +299,42 @@ const SEASONS = [
     "d": "Pernah minta tolong ke AI, tapi hasilnya meleset jauh?",
     "src": "videos/s4/e01.mp4",
     "poster": "videos/s4/e01.jpg",
-    "dur": 58.1
+    "dur": 48.1
    },
    {
     "t": "Niat Dulu, Baru Perintah",
     "d": "Kenapa jawaban AI sering tidak sesuai harapan?",
     "src": "videos/s4/e02.mp4",
     "poster": "videos/s4/e02.jpg",
-    "dur": 63.3
+    "dur": 53.1
    },
    {
     "t": "Bayangkan Dulu, Baru Titipkan",
     "d": "Kalau punya sepuluh asisten yang tidak pernah capek, apa yang akan kamu suruh?",
     "src": "videos/s4/e03.mp4",
     "poster": "videos/s4/e03.jpg",
-    "dur": 57.3
+    "dur": 49.0
    },
    {
     "t": "Coba Dulu, Baru Andalkan",
     "d": "Hasil pertama AI jarang langsung sempurna. Dan itu wajar.",
     "src": "videos/s4/e04.mp4",
     "poster": "videos/s4/e04.jpg",
-    "dur": 53.1
+    "dur": 44.0
    },
    {
     "t": "Periksa Dulu, Baru Sebarkan",
     "d": "AI bisa menulis dengan sangat yakin, termasuk saat isinya keliru.",
     "src": "videos/s4/e05.mp4",
     "poster": "videos/s4/e05.jpg",
-    "dur": 51.2
+    "dur": 42.5
    },
    {
     "t": "Rakit Dulu, Baru Wisuda",
     "d": "Lima pertemuan, lima kebiasaan. Sekarang saatnya disatukan.",
     "src": "videos/s4/e06.mp4",
     "poster": "videos/s4/e06.jpg",
-    "dur": 53.8
+    "dur": 45.5
    }
   ]
  }
