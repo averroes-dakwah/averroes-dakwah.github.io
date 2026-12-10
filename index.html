@@ -123,6 +123,8 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 let done = new Set(store.get("avr-done", []));
 const NEW = SEASONS.length - 1; // newest season: Kelas AI Agent
 let season = Math.min(store.get("avr-season", NEW), NEW);
+const hm = location.hash.match(/^#musim-(\d+)$/); // deep link from the linktree, e.g. #musim-4
+if (hm && SEASONS[hm[1] - 1]) season = hm[1] - 1;
 let cur = null;
 const $ = (id) => document.getElementById(id);
 const key = (s, e) => `${s}-${e}`;
