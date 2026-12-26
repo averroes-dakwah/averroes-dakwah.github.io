@@ -23,7 +23,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('gerak')</script>
+<script>addEventListener('error',e=>{const m=e.target,c=+(m.dataset&&m.dataset.c||0);if(m.tagName!=='IMG'||c>3)return;m.dataset.c=c+1;m.style.opacity=0;const u=m.src;setTimeout(()=>{m.onload=()=>m.style.opacity='';m.src=u},1500*2**c)},true);document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('gerak')</script>
 <style>
 :root{color-scheme:light;--ink:#1d1d1f;--abu:#f5f5f7;--merah:#d22d21;--redup:#6e6e73}
 *{box-sizing:border-box;min-width:0}
@@ -204,7 +204,7 @@ nav a.n{position:relative}nav a.n::after{content:"";position:absolute;left:0;rig
 
 <section class="k" id="tube"><h2>Averroes Tube</h2><p>164 klip pendek. Pilih yang kamu penasaran.</p>
 <div class="tb"><a class="btn" href="/averroes-tube/">Tonton klipnya</a></div>
-<div class="gam" role="img" aria-label="Ponsel menampilkan daftar klip Averroes Tube" style="aspect-ratio:1000/1100"><img src="beranda/ponsel.webp" alt="" loading=lazy><div id="lyr" hidden><div><img src="beranda/tube-isi.webp" alt="" loading="lazy"></div><img src="beranda/tube-atas.webp" alt="" loading="lazy"></div></div></section>
+<div class="gam" role="img" aria-label="Ponsel menampilkan daftar klip Averroes Tube" style="aspect-ratio:1000/1100"><img src="beranda/ponsel.webp" alt="" loading=lazy><div id="lyr" hidden><div><img src="beranda/tube-isi.webp" alt="" fetchpriority="low"></div><img src="beranda/tube-atas.webp" alt="" fetchpriority="low"></div></div></section>
 
 <section class="k" id="notes"><h2>Averroes Notes</h2><p>Tulis tangan, ketik, hafalkan. Tersimpan di perangkatmu.</p>
 <div class="tb"><a class="btn" href="/averroes-notes/">Buka buku catatan</a></div>
@@ -315,19 +315,20 @@ let gj=false;const gl=()=>{let l=false;const P=gul.map(posisi);for(let j=0;j<P.l
 addEventListener('scroll',gm,{passive:true});addEventListener('resize',gm);
 const kip=[...document.querySelectorAll('#kelas .gam img')];ikut(document.querySelector('#kelas .gam'),p=>{const e=1-hl(p);kip.forEach((c,i)=>c.style.transform=`rotate(${(37.5-15*i)*e}deg)`)},1,.52);
 /* layar ponsel: petakan persegi 390x844 ke empat sudut layar di gambar */
-const lyr=$('lyr'),tg=document.querySelector('#tube .gam'),isi=lyr.firstChild,SD=[[0.32921, 0.12982], [0.67316, 0.11096], [0.65189, 0.8675], [0.30839, 0.83597]];lyr.hidden=false;
+const lyr=$('lyr'),tg=document.querySelector('#tube .gam'),isi=lyr.firstChild,SD=[[0.32921, 0.12982], [0.67316, 0.11096], [0.65189, 0.8675], [0.30839, 0.83597]];{const q=[...lyr.querySelectorAll('img')],c=()=>{if(q.every(i=>i.naturalWidth))lyr.hidden=false};q.forEach(i=>{i.loading='eager';i.addEventListener('load',c)});c()}
 const peta=()=>{const w=tg.offsetWidth,h=tg.offsetHeight,[a,b,c,d]=SD.map(p=>[p[0]*w,p[1]*h]),dx1=b[0]-c[0],dx2=d[0]-c[0],dx3=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],dy3=a[1]-b[1]+c[1]-d[1],n=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/n,q=(dx1*dy3-dx3*dy1)/n,W=390,H=844;
 lyr.style.transform=`matrix3d(${[(b[0]-a[0]+g*b[0])/W,(b[1]-a[1]+g*b[1])/W,0,g/W,(d[0]-a[0]+q*d[0])/H,(d[1]-a[1]+q*d[1])/H,0,q/H,0,0,1,0,a[0],a[1],0,1].join()})`};
 new ResizeObserver(peta).observe(tg);ikut(tg,p=>isi.style.transform=`translate3d(0,${-1140*hl(p)}px,0)`,.95,.22);
 ikut(b,p=>b.style.transform=p<1?`scale(${.84+.16*hl(p)})`:'',1.15,.6);
 /* rangkaian gambar 3D: laptop, kartu, buku catatan */
-/* posisi awal dimuat duluan, lalu tiap langkah ke-4, lalu sisanya; yang belum ada diganti langkah terdekat */
-if(!(navigator.connection&&navigator.connection.saveData))document.querySelectorAll('[data-urut]').forEach(e=>{const [nm,n]=e.dataset.urut.split(','),ak=e.firstChild,F=[],muat=i=>{if(F[i]!==undefined||i>n-2)return;F[i]=null;const m=new Image;m.fetchPriority='low';m.src=`beranda/u/${nm}-${String(i).padStart(2,'0')}.webp`;return m.decode().then(()=>createImageBitmap(m)).then(b=>{if(i&&!dekat){b.close();F[i]=undefined;return}F[i]=b;k=-1;o&&(o.c=o.c<0?-1:o.c-1e-6);gm()}).catch(()=>{})};let k=-1,o=null,on=false,dekat=false;
-muat(0).then(()=>{if(!F[0])return;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=F[0].width;c.height=F[0].height;c.style.visibility='hidden';e.append(c);
-o=ikut(e,p=>{if(!on){if(p>0&&p<1)return;on=true}let i=Math.round(p*(n-1));const s=i>=n-1;if(!s)while(i>0&&!F[i])i--;if(i===k)return;k=i;ak.style.visibility=s?'':'hidden';c.style.visibility=s?'hidden':'';if(!s){x.clearRect(0,0,c.width,c.height);x.drawImage(F[i],0,0)}},.97,.52);gm();
-const semua=async()=>{await Promise.all([4,8,12,16,20].map(muat));for(let i=1;i<n-1&&dekat;i+=3)await Promise.all([i,i+1,i+2].map(muat))};
-/* jauh dari layar: lepas lagi supaya memori HP lega */
-new IntersectionObserver(([q])=>{dekat=q.isIntersecting;if(dekat)semua();else F.forEach((b,i)=>{if(i&&b){b.close();F[i]=undefined}})},{rootMargin:'250% 0px'}).observe(e)})});
+/* posisi awal (kecil) dimuat duluan; lembar berisi 21 langkah (3 kolom) menyusul saat bagiannya mendekat, dan dilepas lagi saat jauh */
+if(!(navigator.connection&&navigator.connection.saveData))document.querySelectorAll('[data-urut]').forEach(e=>{const [nm,n]=e.dataset.urut.split(','),ak=e.firstChild;let F=null,k=-1,on=false,dekat=false,sibuk=false;
+const muat=async(u,c=0)=>{const m=new Image;m.fetchPriority='low';m.src=u;try{await m.decode();return m}catch(x){if(c>3)throw x;await new Promise(r=>setTimeout(r,1500*2**c));return muat(u,c+1)}};
+muat(`beranda/awal-${nm}.webp`).then(A=>{const w=A.naturalWidth,h=A.naturalHeight,c=document.createElement('canvas'),x=c.getContext('2d');c.width=w;c.height=h;c.style.visibility='hidden';e.append(c);
+const o=ikut(e,p=>{if(!on){if(p>0&&p<1)return;on=true}const i=F?Math.round(p*(n-1)):p<1?0:n-1;if(i===k)return;k=i;const s=i>=n-1&&ak.naturalWidth;ak.style.visibility=s?'':'hidden';c.style.visibility=s?'hidden':'';if(!s){x.clearRect(0,0,w,h);const j=Math.min(i,n-2);F?x.drawImage(F,j%3*w,Math.floor(j/3)*h,w,h,0,0,w,h):x.drawImage(A,0,0)}},.97,.52);gm();
+ak.addEventListener('load',()=>{k=-1;o.c-=1e-6;gm()});
+const isi=async()=>{if(sibuk||F)return;sibuk=true;try{const m=await muat(`beranda/gerak-${nm}.webp`),B=await createImageBitmap(m);if(dekat){F=B;k=-1;/* telat datang: susul dengan halus dari posisi awal */o.c=on&&posisi(o)<1?1e-6:o.c-1e-6;gm()}else B.close()}catch{}sibuk=false};
+new IntersectionObserver(([q])=>{dekat=q.isIntersecting;if(dekat)isi();else if(F){F.close();F=null}},{rootMargin:'350% 0px'}).observe(e)}).catch(()=>{})});
 gm();
 /* tanda bagian yang sedang dibaca */
 const nv=[...document.querySelectorAll('nav a.n')];nv.map(a=>document.querySelector(a.hash)).forEach((e,i)=>new IntersectionObserver(([x])=>nv[i].classList.toggle('di',x.isIntersecting),{rootMargin:'-45% 0px -54% 0px'}).observe(e));
