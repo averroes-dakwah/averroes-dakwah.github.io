@@ -1,4 +1,4 @@
-# averroes.my.id
+# averroes.id
 
 - `index.html` + `beranda/`: halaman utama Averroes.
 - `belajar-claude/`: situs Belajar Claude, dulu di alamat utama. Cara menambah video ada di `belajar-claude/README.md`; jalankan `gen_data.py` dari folder itu.
