@@ -66,9 +66,15 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding
 #lisan{background:#f3ead7}#lisan img{width:min(450px,104%);margin-bottom:4px}#notes img{width:min(450px,116%);margin-bottom:0}
 #nalar{background:#000;color:#f5f5f7}
 #nalar .btn.g{color:#ff8478;border-color:#ff8478}#nalar .btn.g:hover{background:#ff8478;color:#000}
-.org{position:relative;width:min(420px,100%);margin-top:auto;height:330px;flex:none}
+#pendiri{height:auto;padding-bottom:56px}
+.wjh{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 24px;width:min(1120px,100%);margin-top:44px}
+.wjh li{width:calc((100% - 96px)/5)}
+.wjh div{height:220px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 22%,#ffd452 0);overflow:hidden}
+.wjh img{display:block;flex:none;margin-bottom:-4px;width:auto;max-width:none;filter:grayscale(1)}
+.wjh h3{font-size:19px;line-height:1.2;margin-top:16px}.wjh p{font-size:15px;line-height:1.35;color:var(--redup);margin-top:4px}
+.org{position:relative;width:min(560px,calc(100% + 40px));margin:auto -20px 0;aspect-ratio:560/335;flex:none}
 .org img{position:absolute;bottom:0;filter:grayscale(1)}
-.org img:nth-child(1){height:88%;left:-6%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}.org img:nth-child(2){height:90%;right:-5%}.org img:nth-child(3){height:104%;left:50%;transform:translateX(-52%)}
+.org img:nth-child(1){width:44%;left:60%}.org img:nth-child(2){width:46%;left:-9%}.org img:nth-child(3){width:53%;left:36%}.org img:nth-child(4){width:46%;left:12%}
 #grup{background:var(--merah);color:#fff}
 #grup .btn{background:#fff;border-color:#fff;color:var(--merah)}#grup .btn:hover{background:#ffe9e6}
 #grup ul{margin-top:auto;padding-bottom:36px;width:min(440px,100%);display:grid;gap:10px;text-align:left}
@@ -102,12 +108,13 @@ footer ol{padding:0 0 18px 18px;border-bottom:1px solid #d2d2d7}footer ol li{pad
 .tutup{border-top:1px solid #d2d2d7;padding-top:16px}
 
 @media(max-width:833px){
+ .wjh{gap:28px 14px;margin-top:32px;max-width:520px}.wjh li{width:calc((100% - 28px)/3)}.wjh div{height:132px}.wjh img{zoom:.6}.wjh h3{font-size:16px;margin-top:12px}.wjh p{font-size:14px}
  nav .n{display:none}nav .btn{margin-left:auto}details{display:block}
  main{grid-template-columns:minmax(0,1fr)}
  .k{height:540px;padding:44px 20px 0}.k h2,.p h1,.p h2{font-size:36px}.k>p,.p>p{font-size:19px;margin-top:6px}
  .p{height:620px}#kelas,#nalar{height:auto}
  #atas img{width:200%;max-width:840px}#kelas img{width:128%;max-width:760px;margin:20px 0 24px}#nalar img{margin:28px 0 32px}
- #kartu,#claude,#lisan,#notes{height:auto}#kartu img,#claude img,#lisan img,#notes img{margin-top:8px}#tube img{width:600px}.org{height:280px}
+ #kartu,#claude,#lisan,#notes,#pendiri{height:auto}#kartu img,#claude img,#lisan img,#notes img{margin-top:8px}#tube img{width:600px}#ustadz{height:auto}.org{margin-top:32px}
  #grup{height:auto;min-height:520px}#grup ul{padding-top:32px}
  .dir{grid-template-columns:repeat(2,minmax(0,1fr))}.dir a{min-height:44px;font-size:15px}
  .rel div{padding:14px 16px;font-size:16px}
@@ -117,9 +124,9 @@ footer ol{padding:0 0 18px 18px;border-bottom:1px solid #d2d2d7}footer ol li{pad
 </head>
 <body>
 <nav aria-label="Utama"><div><a class="logo" href="#atas">AVERROES<i></i></a>
-<a class="n" href="#kelas">Kelas AI Agent</a><a class="n" href="#claude">Belajar Claude</a><a class="n" href="#lisan">Lisan</a><a class="n" href="#nalar">Nalar</a><a class="n" href="#tube">Tube</a><a class="n" href="#notes">Notes</a><a class="n" href="#ustadz">Ustadz</a>
+<a class="n" href="#kelas">Kelas AI Agent</a><a class="n" href="#claude">Belajar Claude</a><a class="n" href="#lisan">Lisan</a><a class="n" href="#nalar">Nalar</a><a class="n" href="#tube">Tube</a><a class="n" href="#notes">Notes</a><a class="n" href="#pendiri">Pendiri</a><a class="n" href="#ustadz">Ustadz</a>
 <a class="btn" href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY">Gabung</a>
-<details id="menu"><summary>Menu</summary><ul><li><a href="#kelas">Kelas AI Agent</a></li><li><a href="#claude">Belajar Claude</a></li><li><a href="#lisan">Lisan</a></li><li><a href="#nalar">Nalar</a></li><li><a href="#tube">Averroes Tube</a></li><li><a href="#notes">Averroes Notes</a></li><li><a href="#ustadz">Ustadz</a></li></ul></details></div></nav>
+<details id="menu"><summary>Menu</summary><ul><li><a href="#kelas">Kelas AI Agent</a></li><li><a href="#claude">Belajar Claude</a></li><li><a href="#lisan">Lisan</a></li><li><a href="#nalar">Nalar</a></li><li><a href="#tube">Averroes Tube</a></li><li><a href="#notes">Averroes Notes</a></li><li><a href="#pendiri">Pendiri</a></li><li><a href="#ustadz">Ustadz</a></li></ul></details></div></nav>
 
 <main>
 <section class="k p" id="atas"><h1>AI membantu.<br>Ustadz memastikan.</h1><p>Belajar AI bareng, gratis, dari nol.</p>
@@ -154,9 +161,18 @@ footer ol{padding:0 0 18px 18px;border-bottom:1px solid #d2d2d7}footer ol li{pad
 <div class="tb"><a class="btn" href="/averroes-notes/">Buka buku catatan</a></div>
 <img src="beranda/notes.webp" width="1000" height="830" loading="lazy" alt="Buku catatan hitam bermotif bintang dengan label Kajian Ahad"></section>
 
-<section class="k" id="ustadz"><h2>Ustadznya ada.</h2><p>Lima ustadz sudah hadir dan ikut ngobrol di acara kami.</p>
+<section class="k p" id="pendiri"><h2>Kenalan dengan pendirinya.</h2><p>Ustadz dan pembuat AI, duduk semeja.</p>
+<ul class="wjh">
+<li><div><img src="beranda/fida.webp" alt="" loading="lazy" style="height:216px"></div><h3>Ust. Fida’ Munadzir</h3><p>Fikih</p></li>
+<li><div><img src="beranda/devin.webp" alt="" loading="lazy" style="height:200px"></div><h3>Ust. Devin Halim Wijaya</h3><p>Ekonomi syariah</p></li>
+<li><div><img src="beranda/andika.webp" alt="" loading="lazy" style="height:214px"></div><h3>Andika Demas Riyandi</h3><p>Developer</p></li>
+<li><div><img src="beranda/dery.webp" alt="" loading="lazy" style="height:206px"></div><h3>Dery M</h3><p>Builder AI</p></li>
+<li><div><img src="beranda/ade.webp" alt="" loading="lazy" style="height:206px"></div><h3>Ust. Ade Setiawan</h3><p>Pegiat AI</p></li>
+</ul></section>
+
+<section class="k" id="ustadz"><h2>Ustadznya ada.</h2><p>Tujuh ustadz sudah ikut di acara kami. Tiga di antaranya pendiri.<sup><a href="#c3" aria-label="Catatan 3">3</a></sup></p>
 <div class="tb"><a class="btn" href="/averroes-tube/#/tonton/226-belajar-agama-dari-ai">Bolehkah ngaji dari AI?</a></div>
-<div class="org"><img src="beranda/yahya.webp" loading="lazy" alt="Ust. Yahya"><img src="beranda/ferdian.webp" loading="lazy" alt="Ust. Ferdian"><img src="beranda/adni.webp" loading="lazy" alt="Ust. Adni"></div></section>
+<div class="org"><img src="beranda/ferdian.webp" loading="lazy" alt="Ust. Ferdian"><img src="beranda/yahya.webp" loading="lazy" alt="Ust. Abdullah Yahya"><img src="beranda/nashir.webp" loading="lazy" alt="Ust. Abdurrohman Nashir Syihab"><img src="beranda/adni.webp" loading="lazy" alt="Ust. Adni Kurniawan"></div></section>
 
 <section class="k" id="grup"><h2>Grup Averroes</h2><p>Tanya apa saja. Pemula juga boleh.</p>
 <div class="tb"><a class="btn" href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY">Gabung gratis</a></div>
@@ -169,12 +185,12 @@ footer ol{padding:0 0 18px 18px;border-bottom:1px solid #d2d2d7}footer ol li{pad
 <ul class="rel kecil" id="kecil" tabindex="0" aria-label="Klip pilihan"></ul></section>
 
 <footer><div>
-<ol><li id="c1">Urutannya mengikuti Anthropic Academy, dijelaskan dengan kata-kata Averroes sendiri.</li><li id="c2">Terjemahan di Nalar dibantu AI dan belum ditinjau guru.</li><li>Lembar draf di gambar pertama adalah contoh.</li></ol>
+<ol><li id="c1">Urutannya mengikuti Anthropic Academy, dijelaskan dengan kata-kata Averroes sendiri.</li><li id="c2">Terjemahan di Nalar dibantu AI dan belum ditinjau guru.</li><li id="c3">Di foto, dari kiri: Ust. Abdullah Yahya, Ust. Adni Kurniawan, Ust. Abdurrohman Nashir Syihab, dan Ust. Ferdian. Ustadz pendiri: Ust. Fida’ Munadzir, Ust. Devin Halim Wijaya, dan Ust. Ade Setiawan.</li><li>Lembar draf di gambar pertama adalah contoh.</li></ol>
 <div class="dir">
 <div><h3>Belajar</h3><a href="/links/modul/">Kelas AI Agent</a><a href="/belajar-claude/">Belajar Claude</a><a href="/lisan/">Lisan</a><a href="https://nalar-hazel.vercel.app/">Nalar</a></div>
 <div><h3>Tonton dan catat</h3><a href="/averroes-tube/">Averroes Tube</a><a href="/averroes-notes/">Averroes Notes</a><a href="https://www.youtube.com/@averroes.official">YouTube</a></div>
 <div><h3>Ikuti</h3><a href="https://www.instagram.com/averroes.dakwah/">Instagram</a><a href="https://www.tiktok.com/@averroes.dakwah">TikTok</a><a href="https://www.threads.com/@averroes.dakwah">Threads</a></div>
-<div><h3>Averroes</h3><a href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY">Grup WhatsApp</a><a href="/averroes-tube/#/tonton/29-averroes-amal-sosial">Tentang amal sosial ini</a><a href="/links/">Semua link</a></div>
+<div><h3>Averroes</h3><a href="#pendiri">Pendiri</a><a href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY">Grup WhatsApp</a><a href="/averroes-tube/#/tonton/29-averroes-amal-sosial">Tentang amal sosial ini</a><a href="/links/">Semua link</a></div>
 </div>
 <p class="tutup">Averroes adalah amal sosial dan gratis. Namanya diambil dari Ibnu Rusyd, hakim dan dokter dari Kordoba.</p>
 </div></footer>
