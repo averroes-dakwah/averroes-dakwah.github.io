@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Encodes the three Kelas Claude seasons to web size (540x960, CRF 30) + poster jpg.
-cd /g/averroes-belajar-claude/videos
+cd "$(dirname "$0")/videos"
 enc(){ s=$1; src=$2; mkdir -p s$s; for f in $src/E*.mp4; do :; done; for i in $(seq -w 1 13); do
   in=$(ls $src/*_E$i.mp4); out=s$s/e$i.mp4
   [ -f $out ] || ffmpeg -v error -y -i "$in" -vf scale=540:960 -c:v libx264 -crf 30 -preset slow -movflags +faststart -c:a aac -b:a 96k $out
