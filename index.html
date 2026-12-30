@@ -13,7 +13,7 @@
 <meta property="og:title" content="AI membantu. Ustadz memastikan.">
 <meta property="og:description" content="Belajar AI bareng, gratis, dari nol.">
 <meta property="og:url" content="https://averroes.id/">
-<meta property="og:image" content="https://averroes.id/beranda/og.jpg">
+<meta property="og:image" content="https://averroes.id/beranda/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding
 .lbr{--w:max(min(1240px,150vw),calc((100svh - 198px)*1.34));position:relative;flex:none;width:var(--w);aspect-ratio:4/3;margin-top:-1.2%}
 .lbr img{position:absolute;display:block}.lbr>img:first-child{inset:0;width:100%;height:100%}
 .lbr>img:nth-child(2){z-index:1}#pena{z-index:2}
-.gerak #atas{height:calc(250svh - 48px)}.gerak .pgg{position:sticky;top:48px;height:calc(100svh - 48px)}
+.gerak #atas{height:calc(290svh - 48px)}.gerak .pgg{position:sticky;top:48px;height:calc(100svh - 48px)}
 @media(max-height:559px){.gerak #atas{height:auto}.gerak .pgg{position:relative;top:0;height:620px}}
 .gerak .lbr,.gerak .bk,.gerak #pena{will-change:transform}
 #kelas .gam{width:min(880px,135%)}
@@ -180,7 +180,7 @@ nav a.n{position:relative}nav a.n::after{content:"";position:absolute;left:0;rig
 <main>
 <section id="atas"><div class="pgg"><h1><span>AI membantu.</span><br><span>Ustadz memastikan.</span></h1>
 <div class="bk"><p>Belajar AI bareng, gratis, dari nol.</p><div class="tb"><a class="btn" href="https://chat.whatsapp.com/H23juL0mz7h5ZT0T7tiBpY">Gabung grup WhatsApp</a></div></div>
-<div class="lbr"><img src="beranda/kertas.webp" width="1800" height="1350" alt="Selembar draf buatan AI yang dikoreksi dengan pena merah: Siapa? Dari kitab apa?"><img class="crt" src="beranda/coret-a.webp" alt="" style="left:29%;top:33%;width:17.8%;height:3.8%"><img class="crt" src="beranda/coret-b.webp" alt="" style="left:31.8%;top:35%;width:28.8%;height:10.6%"><img class="crt" src="beranda/coret-c.webp" alt="" style="left:45%;top:51.5%;width:20.2%;height:10.1%"><img id="pena" src="beranda/pena.webp" alt="" style="left:66.225%;top:30.866%;width:66.000%;height:53.407%"></div></div></section>
+<div class="lbr"><img src="beranda/kertas.webp?v=2" width="1800" height="1350" alt="Selembar kertas berjudul Adab sebelum ilmu, berisi ucapan Ibnu Sirin: قَالَ ابْنُ سِيرِينَ: كَانُوا يَتَعَلَّمُونَ الْهَدْيَ كَمَا يَتَعَلَّمُونَ الْعِلْمَ. Pena merah menulis terjemahannya: Mereka dahulu mempelajari tingkah laku yang baik, sama seperti mereka mempelajari ilmu. Rujukan: Tadzkiratus Sami' wal Mutakallim, Ibnu Jama'ah, bagian mukadimah."><img class="crt" src="beranda/tulis-1.webp" alt="" style="left:30.111%;top:34.370%;width:29.444%;height:5.481%"><img class="crt" src="beranda/tulis-2.webp" alt="" style="left:29.944%;top:37.407%;width:35.389%;height:6.370%"><img class="crt" src="beranda/tulis-3.webp" alt="" style="left:30.000%;top:41.704%;width:28.000%;height:5.704%"><img class="crt" src="beranda/tulis-4.webp" alt="" style="left:31.556%;top:47.111%;width:31.222%;height:5.630%"><img class="crt" src="beranda/tulis-5.webp" alt="" style="left:31.333%;top:50.519%;width:31.667%;height:6.074%"><img id="pena" src="beranda/pena.webp" alt="" style="left:66.225%;top:30.866%;width:66.000%;height:53.407%"></div></div></section>
 
 <section class="k p" id="kelas"><h2>Kelas AI Agent</h2><p>Enam pertemuan, sampai kamu merakit asisten sendiri.</p>
 <div class="tb"><a class="btn" href="/links/modul/">Baca modulnya</a><a class="btn g" href="/belajar-claude/#musim-4">Tonton ringkasannya</a></div>
@@ -267,16 +267,16 @@ mn.onclick=e=>{if(e.target.closest('li a'))tutup();else if(e.target.closest('sum
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.open){tutup();mn.firstChild.focus()}});
 $('salin').onclick=async e=>{const t=e.target;try{await navigator.clipboard.writeText('Niat: \nInfo: \nAturan: \nTarget: \n\nTanyakan dulu yang belum jelas.');t.innerHTML='<svg class="cek" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Tersalin'}catch{t.textContent='Belum tersalin, coba lagi'}setTimeout(()=>t.textContent='Salin rumusnya',2500)};
 
-/* Pena mengoreksi draf AI, digerakkan oleh guliran */
-const sec=$('atas'),lbr=document.querySelector('.lbr'),bk=document.querySelector('.bk'),[h1a]=document.querySelectorAll('.pgg h1 span'),pena=$('pena'),crt=[...document.querySelectorAll('.crt')];
+/* Pena menulis terjemahan dan rujukan kalam Ibnu Sirin, digerakkan oleh guliran */
+const sec=$('atas'),lbr=document.querySelector('.lbr'),bk=document.querySelector('.bk'),jdl=document.querySelector('.pgg h1'),[h1a]=jdl.querySelectorAll('span'),pena=$('pena'),crt=[...document.querySelectorAll('.crt')];
 if(HALUS){
-/* tiap coretan: mulai, selesai, titik awal, titik akhir, tinggi goresan, jumlah ayunan, batas kiri dan lebar potongan */
-const G=[[.24,.36,.2982,.3557,.46,.3418,0,0,.29,.178],[.4,.68,.3268,.4231,.5974,.3815,.013,11,.318,.288],[.76,.92,.4592,.5794,.6415,.5502,.013,8,.45,.202]],AWAL=[.7,.3],AKHIR=[.665,.545],DIAM=[.665,.56];
+/* tiap baris tulisan: mulai, selesai, titik awal, titik akhir, tinggi goresan, jumlah ayunan, batas kiri dan lebar potongan */
+const G=[[.2,.34,.3036,.3847,.5935,.3598,.011,12,.3011,.2944],[.37,.53,.3021,.4216,.6513,.3915,.011,14,.2994,.3539],[.56,.69,.3023,.4628,.5785,.4387,.011,11,.3000,.2800],[.74,.84,.3184,.5140,.6247,.4871,.011,12,.3156,.3122],[.86,.95,.3158,.5510,.6269,.5235,.011,12,.3133,.3167]],AWAL=[.7,.3],AKHIR=[.665,.545],DIAM=[.665,.64];
 const jp=(a,b,t)=>a+(b-a)*t,kl=t=>Math.max(0,Math.min(1,t)),hl=t=>t*t*(3-2*t);
-const PS=pena.style.cssText,CS=crt.map(e=>e.style.cssText);let naik=0,W=0,H=0,L=1,cur=-1,jln=false;
-const ukur=()=>{const t=lbr.style.transform;lbr.style.transform='none';const h=document.querySelector('.pgg h1');W=lbr.offsetWidth;H=lbr.offsetHeight;naik=Math.max(0,Math.min(lbr.offsetTop+H*.05-(h.offsetTop+h.offsetHeight+18),lbr.offsetTop+H*.955-lbr.parentNode.offsetHeight));{const k=.44+innerWidth/W/2;AWAL[0]=Math.min(.7,k);DIAM[0]=Math.min(.665,k-.015);DIAM[1]=k<.69?.6:.56}L=sec.offsetHeight-document.querySelector('.pgg').offsetHeight;lbr.style.transform=t};
+const PS=pena.style.cssText,CS=crt.map(e=>e.style.cssText);let naik=0,sisa=0,W=0,H=0,L=1,cur=-1,jln=false;
+const ukur=()=>{const t=lbr.style.transform;lbr.style.transform='none';const h=document.querySelector('.pgg h1');W=lbr.offsetWidth;H=lbr.offsetHeight;naik=Math.max(0,Math.min(lbr.offsetTop+H*.05-(h.offsetTop+h.offsetHeight+18),lbr.offsetTop+H*.955-lbr.parentNode.offsetHeight));sisa=Math.max(0,lbr.offsetTop-naik+H*.6-lbr.parentNode.offsetHeight);{const k=.44+innerWidth/W/2;AWAL[0]=Math.min(.7,k);DIAM[0]=Math.min(.665,k-.015);DIAM[1]=k<.69?.655:.64}L=sec.offsetHeight-document.querySelector('.pgg').offsetHeight;lbr.style.transform=t};
 const ujung=p=>{let a=AWAL,t0=0;for(const [m,s,x0,y0,x1,y1,am,n] of G){if(p<m){const t=hl(kl((p-t0)/(m-t0)));return[jp(a[0],x0,t),jp(a[1],y0,t)-Math.sin(t*Math.PI)*.03]}if(p<=s){const t=(p-m)/(s-m);return[jp(x0,x1,t),jp(y0,y1,t)+Math.sin(t*n*2*Math.PI)*am]}a=[x1,y1];t0=s}const t=hl(kl((p-t0)/(1-t0)));return[jp(a[0],DIAM[0],t),jp(a[1],DIAM[1],t)-Math.sin(t*Math.PI)*.03]};
-const gambar=p=>{if(L<20){[lbr,bk,h1a,pena,...crt].forEach(e=>e.removeAttribute('style'));pena.style.cssText=PS;crt.forEach((e,i)=>e.style.cssText=CS[i]);return}const n=hl(kl(p/.2));lbr.style.transform=`translate3d(0,${-naik*n}px,0)`;bk.style.transform=`translate3d(0,${-24*n}px,0)`;bk.style.opacity=1-kl(p/.12);bk.style.visibility=p>.12&&!bk.contains(document.activeElement)?'hidden':'';
+const gambar=p=>{if(L<20){[lbr,bk,jdl,h1a,pena,...crt].forEach(e=>e.removeAttribute('style'));pena.style.cssText=PS;crt.forEach((e,i)=>e.style.cssText=CS[i]);return}const n=hl(kl(p/.2));const s=sisa*hl(kl((p-.5)/.2));jdl.style.transform=`translate3d(0,${-s}px,0)`;lbr.style.transform=`translate3d(0,${-naik*n-s}px,0)`;bk.style.transform=`translate3d(0,${-24*n}px,0)`;bk.style.opacity=1-kl(p/.12);bk.style.visibility=p>.12&&!bk.contains(document.activeElement)?'hidden':'';
 h1a.style.opacity=1-.75*(kl((p-.12)/.12)-kl((p-.92)/.08));
 G.forEach((q,i)=>{const t=kl((p-q[0])/(q[1]-q[0])),x=t<=0?0:t>=1?1:(jp(q[2],q[4],t)-q[8])/q[9];crt[i].style.clipPath=`inset(0 ${(1-x)*100}% 0 0)`});
 const [x,y]=ujung(p);pena.style.transform=`translate3d(${(x-AKHIR[0])*W}px,${(y-AKHIR[1])*H}px,0)`};
